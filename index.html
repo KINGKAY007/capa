@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring of Life International School — Consultation COPA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --navy:#16375b;--navy-dark:#0f2946;--green:#2f8f6b;--green-dark:#247252;--gold:#d7a640;--gold-soft:#fff4d8;
+ --sky:#eaf4fb;--mint:#eef8f2;--ink:#20252b;--white:#ffffff;--grey:#66707a;--grey-light:#f5f7f8;--line:#dce4e8;
+ --danger:#b8322b;--font-display:'Bebas Neue','Arial Narrow',sans-serif;--font-body:'Roboto',-apple-system,BlinkMacSystemFont,sans-serif;
+ --shadow:0 18px 42px -22px rgba(15,41,70,.28);--radius-sm:10px;--radius-md:18px;--radius-lg:26px;
+}
+body{min-height:100vh;background:linear-gradient(180deg,#f7fbff 0%,#ffffff 38%,#f8fbf8 100%);color:var(--ink);font-family:var(--font-body);line-height:1.6}
+button,input,select,textarea{font:inherit}.page{display:none}.page.active{display:block;animation:fade .28s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+nav{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(255,255,255,.92);backdrop-filter:blur(18px)}.nav-inner{max-width:1120px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.logo{border:0;background:none;display:inline-flex;align-items:center;gap:12px;cursor:pointer;color:inherit;text-align:left}.school-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:var(--white);font-family:var(--font-display);font-size:20px;letter-spacing:.5px;box-shadow:0 10px 24px -16px var(--navy)}
+.brand-copy{display:grid;line-height:1.1}.brand-copy strong{font-family:var(--font-display);font-size:22px;letter-spacing:.6px;color:var(--navy-dark)}.brand-copy span{font-size:11px;font-weight:700;color:var(--green);letter-spacing:.4px;text-transform:uppercase}
+.hero{max-width:900px;margin:auto;text-align:center;padding:76px 20px 48px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green-dark);background:var(--mint);border-radius:999px;padding:8px 18px;font-family:var(--font-display);letter-spacing:1.4px;font-size:14px}.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.hero h1{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.5px;font-size:clamp(38px,7vw,68px);line-height:1.02;margin:20px 0 18px;color:var(--navy-dark)}.hero p{max-width:760px;margin:auto;color:var(--grey);font-size:17px}
+.intro-panel{max-width:900px;margin:0 auto 90px;padding:0 20px}.intro-card{padding:clamp(24px,5vw,38px);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--white);box-shadow:var(--shadow)}
+.intro-card h2{font-family:var(--font-display);font-size:30px;letter-spacing:.5px;text-transform:uppercase;color:var(--navy-dark);margin-bottom:12px}.intro-card p{color:var(--grey);margin-bottom:14px}.intro-actions{display:flex;gap:12px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:14px 24px;font-family:var(--font-display);letter-spacing:.5px;font-size:16px;background:var(--green);color:var(--white);cursor:pointer;transition:.2s;box-shadow:0 14px 28px -14px rgba(47,143,107,.65)}.btn:hover{transform:translateY(-1px);filter:brightness(1.03)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.secondary{color:var(--navy-dark);background:transparent;border:2px solid var(--navy-dark);box-shadow:none}.btn.secondary:hover{background:var(--navy-dark);color:var(--white)}.btn.gold{background:var(--gold);color:#1e2326;box-shadow:0 14px 28px -14px rgba(215,166,64,.65)}
+.survey-shell{max-width:860px;margin:auto;padding:42px 18px 90px}.survey-top{margin-bottom:25px}.survey-top h1{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.5px;font-size:clamp(30px,5vw,44px);line-height:1.08;margin-bottom:7px;color:var(--navy-dark)}.survey-top p{color:var(--grey)}
+.progress-meta{display:flex;justify-content:space-between;color:var(--grey);font-size:13px;margin:25px 0 8px}.progress-track{height:7px;background:var(--grey-light);border-radius:10px;overflow:hidden}.progress-fill{height:100%;width:12%;border-radius:10px;background:linear-gradient(90deg,var(--green),var(--gold),var(--navy));transition:.3s}
+.step{display:none;margin-top:22px;padding:clamp(20px,5vw,38px);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--white);box-shadow:var(--shadow)}.step.active{display:block;animation:fade .28s ease}
+.step-kicker{color:var(--green-dark);font-family:var(--font-display);letter-spacing:1.4px;font-size:13px}.step h2{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.5px;font-size:clamp(25px,4vw,35px);line-height:1.15;margin:7px 0 8px;color:var(--navy-dark)}.step-intro{color:var(--grey);margin-bottom:30px}
+.field{margin-bottom:28px;scroll-margin-top:110px}.conditional:not(.visible){display:none}.field-title{display:block;font-weight:700;margin-bottom:12px;color:var(--ink)}.required{color:var(--green-dark)}.hint{color:var(--grey);font-size:13px;margin:-5px 0 12px}
+.options{display:grid;gap:10px}.options.two{grid-template-columns:repeat(2,1fr)}
+.option{position:relative;display:flex;align-items:flex-start;gap:11px;padding:14px 15px;border:1px solid var(--line);border-radius:14px;background:var(--grey-light);cursor:pointer;transition:.18s}.option:hover{border-color:var(--green)}.option.selected{border-color:var(--green);background:var(--mint)}.option input{width:18px;height:18px;margin-top:2px;accent-color:var(--green);flex:none}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;min-height:52px;padding:13px 15px;color:var(--ink);background:var(--grey-light);border:1px solid var(--line);border-radius:13px}textarea{min-height:130px;resize:vertical}select{appearance:auto}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(47,143,107,.16);border-color:var(--green);background:var(--white)}
+.error{display:none;color:var(--danger);font-size:13px;margin-top:8px}.field.invalid .error{display:block}.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--danger)}
+.info-box{padding:18px;border-left:4px solid var(--gold);border-radius:4px 13px 13px 4px;background:var(--gold-soft);margin-bottom:25px;color:var(--ink)}
+.step-nav{display:flex;justify-content:space-between;gap:12px;padding-top:7px}.step-nav .right{display:flex;gap:10px}.save-note{min-height:22px;margin-top:14px;text-align:right;color:var(--grey);font-size:12px}
+.review-list{display:grid;gap:13px;margin-bottom:28px}.review-item{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--grey-light)}.review-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px}.review-head strong{font-size:14px;color:var(--ink)}.edit-link{border:0;background:none;color:var(--green-dark);cursor:pointer;font-weight:900}.review-value{color:var(--grey);font-size:14px;white-space:pre-line;margin-top:5px}
+.success{text-align:center;padding:65px 20px}.success-mark{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;background:var(--green);color:var(--white);font-size:34px;font-weight:900}.success h2{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.5px;font-size:34px;color:var(--navy-dark)}.success p{color:var(--grey);margin:10px auto 25px;max-width:540px}
+footer{text-align:center;color:var(--grey);font-size:12px;padding:25px;border-top:1px solid var(--line)}
+@media(max-width:720px){.nav-inner{align-items:flex-start}.hero{padding-top:58px}.intro-card{border-radius:20px}.survey-shell{padding-top:28px}.step{border-radius:19px}.options.two{grid-template-columns:1fr}.step-nav{flex-direction:column-reverse}.step-nav .right{display:grid}.step-nav .btn,.step-nav .right{width:100%}.save-note{text-align:center}.brand-copy strong{font-size:19px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <button class="logo" onclick="goHome()" type="button" aria-label="Retour à l'accueil">
+      <span class="school-mark">SOL</span>
+      <span class="brand-copy"><strong>Spring of Life</strong><span>COPA — Comité des parents</span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="home" class="page active">
+  <section class="hero">
+    <span class="eyebrow">Consultation des parents</span>
+    <h1>Spring of Life International School</h1>
+    <p>Préparation du Plan stratégique d'action du COPA 2026-2028.</p>
+  </section>
+  <section class="intro-panel">
+    <div class="intro-card">
+      <h2>Chers Parents,</h2>
+      <p>Le Comité des parents de Spring of Life souhaite construire, pour les années scolaires 2026-2027 et 2027-2028, un plan stratégique d'action qui réponde réellement aux attentes et aux préoccupations de notre communauté.</p>
+      <p>Notre ambition est de contribuer, en collaboration avec l'école, au bien-être, à la réussite, à l'épanouissement et à l'avenir de nos enfants.</p>
+      <p>Vos réponses nous permettront d'identifier les priorités de la communauté, les sujets qui méritent une attention particulière ainsi que les compétences et ressources que les parents souhaitent mettre volontairement à disposition.</p>
+      <div class="intro-actions">
+        <button class="btn" type="button" onclick="startSurvey()">Commencer le questionnaire</button>
+        <button class="btn secondary" type="button" onclick="clearDraft()">Effacer le brouillon</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="survey" class="page">
+  <div class="survey-shell">
+    <header class="survey-top">
+      <h1>Questionnaire de consultation des parents</h1>
+      <p>SPRING OF LIFE INTERNATIONAL SCHOOL — COPA [COMITE DES PARENTS]</p>
+      <div class="progress-meta"><span id="progressLabel"></span><span id="progressPercent"></span></div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+    </header>
+    <form id="surveyForm" novalidate></form>
+    <section id="success" class="success" hidden>
+      <div class="success-mark">✓</div>
+      <h2>Merci pour votre contribution !</h2>
+      <p>Votre réponse a été envoyée vers le Google Sheet du COPA.</p>
+      <button class="btn" type="button" onclick="goHome()">Retour à l'accueil</button>
+    </section>
+  </div>
+</main>
+
+<footer>© 2026 Spring of Life International School — COPA [COMITE DES PARENTS]</footer>
+
+<script>
+const SCHOOL_NAME="SPRING OF LIFE INTERNATIONAL SCHOOL";
+const COMMITTEE_NAME="COPA [COMITE DES PARENTS]";
+const FORM_KEY="spring-of-life-copa-2026-2028-draft";
+const PENDING_SUBMISSIONS_KEY="spring-of-life-copa-2026-2028-pending-submissions";
+const APPS_SCRIPT_URL="COLLEZ_ICI_L_URL_DE_VOTRE_WEB_APP_GOOGLE_APPS_SCRIPT";
+
+const priorities=[
+ "Qualité des apprentissages","Discipline et comportement","Bien-être des élèves","Sécurité","Hygiène","Infrastructures",
+ "Activités sportives","Activités culturelles et artistiques","Orientation scolaire et professionnelle","Usage du téléphone et des technologies",
+ "Communication école-parents","Accompagnement des devoirs","Développement du leadership des élèves","Préparation à l'avenir",
+ "Solidarité entre familles","Vie communautaire","Autre"
+];
+const communicationChannels=["WhatsApp","E-mail","Newsletter","Réunions en présentiel","Réunions en ligne","Site/plateforme de l'école","Autre"];
+const contributionOptions=[
+ "Participer à une consultation","Participer à un événement","Participer à une commission","Animer un atelier",
+ "Partager mon expertise professionnelle","Accompagner un projet","Être Parent Ressource","Participer au Comité consultatif",
+ "Participer à un programme de mentorat","Contribuer à une initiative de solidarité","Je ne suis pas disponible actuellement","Autre"
+];
+
+const r=(id,label,options,extra={})=>({id,label,type:"radio",options,required:true,...extra});
+const c=(id,label,options,extra={})=>({id,label,type:"checkbox",options,required:true,...extra});
+const t=(id,label,extra={})=>({id,label,type:"textarea",required:true,...extra});
+const input=(id,label,type="text",extra={})=>({id,label,type,required:true,...extra});
+
+const steps=[
+ {title:"Votre profil",intro:"Quelques informations pour mieux comprendre la situation des familles.",fields:[
+  r("q01_anciennete","1. Depuis combien de temps votre famille est-elle à Spring of Life ?",["Première année","2 à 3 ans","4 à 5 ans","Plus de 5 ans"]),
+  r("q02_niveaux","2. Votre ou vos enfants fréquentent principalement :",["Maternelle","Primaire","Secondaire","Plusieurs niveaux"]),
+  r("q03_foyer","3. Souhaitez-vous répondre à titre individuel ou représenter également l'avis d'une autre personne de votre foyer ?",["À titre individuel","Avis partagé au sein du foyer"])
+ ]},
+ {title:"Votre perception de la vie scolaire",intro:"Votre regard sur les forces de l'école et les sujets à améliorer.",fields:[
+  t("q04_points_forts","4. Quels sont, selon vous, les principaux points forts de Spring of Life ?",{placeholder:"Votre réponse"}),
+  t("q05_ameliorations","5. Quels sont, selon vous, les principaux domaines qui pourraient être améliorés ?",{placeholder:"Votre réponse"}),
+  c("q06_priorites","6. Parmi les sujets suivants, quels sont les trois qui devraient être prioritaires pour les deux prochaines années ?",priorities,{max:3,hint:"Choisir au maximum trois réponses."}),
+  input("q06_autre","Précisez l'autre priorité","text",{showWhen:["q06_priorites","Autre"],placeholder:"Votre réponse"})
+ ]},
+ {title:"Attentes à l'égard du COPA",intro:"Les missions et la communication attendues du Comité des parents.",fields:[
+  t("q07_missions_copa","7. Selon vous, quelles devraient être les trois principales missions du Comité des parents ?",{placeholder:"Votre réponse"}),
+  t("q08_sujets_consultation","8. Sur quels sujets souhaiteriez-vous que le COPA consulte davantage les parents ?",{placeholder:"Votre réponse"}),
+  r("q09_communication_copa","9. Comment évaluez-vous aujourd'hui la communication entre le COPA et les parents ?",["Très satisfaisante","Satisfaisante","Moyenne","Insuffisante","Très insuffisante"]),
+  c("q10_moyens_communication","10. Quels moyens de communication préférez-vous ?",communicationChannels),
+  input("q10_autre","Précisez l'autre moyen de communication","text",{showWhen:["q10_moyens_communication","Autre"],placeholder:"Votre réponse"})
+ ]},
+ {title:"Participation des parents",intro:"Les formes de contribution possibles et votre disponibilité.",fields:[
+  c("q11_contribution","11. De quelle manière seriez-vous personnellement disposé(e) à contribuer ?",contributionOptions,{hint:"Vous pouvez sélectionner plusieurs réponses."}),
+  input("q11_autre","Précisez l'autre forme de contribution","text",{showWhen:["q11_contribution","Autre"],placeholder:"Votre réponse"}),
+  r("q12_disponibilite","12. Quel niveau de disponibilité pourriez-vous raisonnablement offrir ?",["Moins d'une heure par mois","1 à 2 heures par mois","Quelques heures par trimestre","Ponctuellement selon les projets","Je peux m'engager davantage sur un projet précis"])
+ ]},
+ {title:"Compétences et expertises",intro:"Les ressources que les parents peuvent volontairement mettre à disposition.",fields:[
+  t("q13_domaine_contribution","13. Dans quel domaine pourriez-vous apporter une contribution à la communauté ?",{placeholder:"Votre réponse"}),
+  r("q14_presenter_metier","14. Seriez-vous disposé(e) à présenter votre métier ou votre parcours aux élèves ?",["Oui","Peut-être","Non"]),
+  r("q15_atelier_parents","15. Seriez-vous disposé(e) à participer à un atelier destiné aux parents ?",["Oui","Peut-être","Non"]),
+  t("q16_sujet_atelier","16. Si oui, sur quel sujet pourriez-vous intervenir ?",{showWhen:["q15_atelier_parents","Oui"],placeholder:"Votre réponse"})
+ ]},
+ {title:"Communauté des parents",intro:"Les liens entre les familles et les espaces de consultation.",fields:[
+  t("q17_activites_liens","17. Quelles activités permettraient, selon vous, de renforcer les liens entre les parents ?",{placeholder:"Votre réponse"}),
+  r("q18_comite_consultatif","18. Seriez-vous favorable à la création d'un Comité consultatif des parents ?",["Très favorable","Favorable","Sans opinion","Peu favorable","Pas favorable"]),
+  r("q19_candidature_comite","19. Seriez-vous intéressé(e) à poser votre candidature pour participer à ce Comité ?",["Oui","Peut-être","Non"])
+ ]},
+ {title:"Priorités stratégiques",intro:"Les priorités et initiatives qui compteraient le plus d'ici 2028.",fields:[
+  t("q20_priorite_unique","20. Si vous deviez choisir une seule priorité pour le COPA durant les deux prochaines années, laquelle choisiriez-vous ?",{placeholder:"Votre réponse"}),
+  t("q21_initiative_2028","21. Quelle initiative du COPA vous ferait dire, à la fin de 2028 : « Le Comité des parents a réellement apporté quelque chose à nos enfants et à notre communauté » ?",{placeholder:"Votre réponse"}),
+  t("q22_preoccupation","22. Y a-t-il une préoccupation importante que nous n'avons pas abordée ?",{required:false,placeholder:"Votre réponse, si applicable"})
+ ]},
+ {title:"Question finale et coordonnées",intro:"Dernière étape avant la relecture.",review:true,fields:[
+  r("q23_recontact","23. Accepteriez-vous que le COPA vous recontacte pour approfondir votre proposition ou votre offre de contribution ?",["Oui","Non"]),
+  {type:"info",text:"Coordonnées facultatives, sauf le numéro WhatsApp demandé ci-dessous."},
+  input("contact_nom","Nom","text",{required:false,placeholder:"Votre nom"}),
+  input("contact_telephone","Téléphone","tel",{required:false,placeholder:"Ex. : +243 812 345 678"}),
+  input("contact_email","E-mail","email",{required:false,placeholder:"Ex. : nom@exemple.com"}),
+  input("contact_expertise","Domaine d'expertise","text",{required:false,placeholder:"Votre domaine d'expertise"}),
+  input("whatsapp_telephone","Numéro de téléphone WhatsApp","tel",{required:true,placeholder:"Obligatoire"})
+ ]}
+];
+
+const headers=[
+ {id:"submitted_at",label:"Horodatage"},{id:"school",label:"Nom de l'école"},{id:"committee",label:"Comité"},
+ ...steps.flatMap(step=>(step.fields||[]).filter(field=>field.id).map(field=>({id:field.id,label:field.label})))
+];
+
+let current=0;
+let answers={};
+
+const esc=value=>String(value??"").replace(/[&<>"']/g,match=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[match]));
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function goHome(){
+ showPage("home");
+ document.getElementById("success").hidden=true;
+ document.getElementById("surveyForm").hidden=false;
+ document.querySelector(".survey-top").style.display="";
+}
+function startSurvey(){
+ current=0;
+ document.getElementById("success").hidden=true;
+ document.getElementById("surveyForm").hidden=false;
+ document.querySelector(".survey-top").style.display="";
+ try{answers=JSON.parse(localStorage.getItem(FORM_KEY)||"{}")}catch(error){answers={}}
+ render();
+ showPage("survey");
+ showStep(0);
+}
+function clearDraft(){
+ localStorage.removeItem(FORM_KEY);
+ answers={};
+ alert("Le brouillon a été effacé sur cet appareil.");
+}
+function findField(id){
+ return steps.flatMap(step=>step.fields||[]).find(field=>field.id===id)||{};
+}
+function fieldVisible(field){
+ if(!field.showWhen)return true;
+ const actual=answers[field.showWhen[0]];
+ const expected=field.showWhen[1];
+ if(Array.isArray(actual))return actual.includes(expected);
+ if(Array.isArray(expected))return expected.includes(actual);
+ return actual===expected;
+}
+function optionHTML(field,opt){
+ const checked=Array.isArray(answers[field.id])?answers[field.id].includes(opt):answers[field.id]===opt;
+ return `<label class="option ${checked?"selected":""}"><input type="${field.type}" name="${esc(field.id)}" value="${esc(opt)}" ${checked?"checked":""} onchange="setOption('${field.id}',this)"><span>${esc(opt)}</span></label>`;
+}
+function fieldHTML(field){
+ if(field.type==="info")return `<div class="info-box">${esc(field.text)}</div>`;
+ const hidden=!fieldVisible(field);
+ const value=answers[field.id]||"";
+ const star=field.required!==false?` <span class="required">*</span>`:"";
+ const hint=field.hint?`<p class="hint">${esc(field.hint)}</p>`:"";
+ let control="";
+ if(["text","tel","email"].includes(field.type)){
+  control=`<input type="${field.type}" value="${esc(value)}" placeholder="${esc(field.placeholder||"")}" oninput="setText('${field.id}',this.value)">`;
+ }
+ if(field.type==="textarea"){
+  control=`<textarea placeholder="${esc(field.placeholder||"")}" oninput="setText('${field.id}',this.value)">${esc(value)}</textarea>`;
+ }
+ if(field.type==="select"){
+  control=`<select onchange="setText('${field.id}',this.value)"><option value="">Choisir</option>${field.options.map(option=>`<option ${value===option?"selected":""}>${esc(option)}</option>`).join("")}</select>`;
+ }
+ if(field.type==="radio"||field.type==="checkbox"){
+  control=`<div class="options ${field.options.length>5?"two":""}">${field.options.map(option=>optionHTML(field,option)).join("")}</div>`;
+ }
+ return `<div class="field conditional ${hidden?"":"visible"}" data-field="${esc(field.id)}"><label class="field-title">${esc(field.label)}${star}</label>${hint}${control}<div class="error">Veuillez compléter ce champ avant de continuer.</div></div>`;
+}
+function render(){
+ const form=document.getElementById("surveyForm");
+ form.innerHTML=steps.map((step,index)=>`
+  <section class="step" data-step="${index}">
+    <span class="step-kicker">${step.review?"Relecture":`Étape ${index+1}`}</span>
+    <h2>${esc(step.title)}</h2>
+    <p class="step-intro">${esc(step.intro)}</p>
+    ${step.review?`<div id="reviewList" class="review-list"></div>`:""}
+    ${(step.fields||[]).map(fieldHTML).join("")}
+    <div class="step-nav">
+      <button type="button" class="btn secondary" onclick="${index===0?"goHome()":"previous()"}">${index===0?"Quitter":"← Précédent"}</button>
+      <div class="right">
+        ${!step.review?`<button type="button" class="btn secondary" onclick="saveDraft()">Enregistrer temporairement</button>`:""}
+        <button type="button" class="btn ${step.review?"gold":""}" onclick="${step.review?"submitSurvey()":"next()"}">${step.review?"Soumettre définitivement":"Continuer →"}</button>
+      </div>
+    </div>
+    <div class="save-note" id="saveNote-${index}"></div>
+  </section>
+ `).join("");
+ refreshConditions();
+}
+function setOption(id,input){
+ const field=findField(id);
+ if(field.type==="checkbox"){
+  const currentValues=Array.isArray(answers[id])?answers[id]:[];
+  if(input.checked&&field.max&&currentValues.length>=field.max&&!currentValues.includes(input.value)){
+   input.checked=false;
+   markInvalid(id,`Vous pouvez choisir au maximum ${field.max} réponses.`);
+   return;
+  }
+  answers[id]=input.checked?[...new Set([...currentValues,input.value])]:currentValues.filter(value=>value!==input.value);
+ }else{
+  answers[id]=input.value;
+ }
+ document.querySelectorAll(`[data-field="${id}"] .option`).forEach(label=>label.classList.toggle("selected",label.querySelector("input").checked));
+ document.querySelector(`[data-field="${id}"]`)?.classList.remove("invalid");
+ refreshConditions();
+}
+function setText(id,value){
+ answers[id]=value.trim();
+ document.querySelector(`[data-field="${id}"]`)?.classList.remove("invalid");
+ refreshConditions();
+}
+function refreshConditions(){
+ steps.flatMap(step=>step.fields||[]).filter(field=>field.id).forEach(field=>{
+  const element=document.querySelector(`[data-field="${field.id}"]`);
+  if(!element)return;
+  const visible=fieldVisible(field);
+  element.classList.toggle("visible",visible);
+  if(!visible){
+   delete answers[field.id];
+   element.classList.remove("invalid");
+  }
+ });
+}
+function markInvalid(id,message){
+ const element=document.querySelector(`[data-field="${id}"]`);
+ if(!element)return;
+ const error=element.querySelector(".error");
+ if(error)error.textContent=message||"Veuillez compléter ce champ avant de continuer.";
+ element.classList.add("invalid");
+ element.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function validateStep(){
+ let validStep=true;
+ const fields=steps[current].fields||[];
+ fields.forEach(field=>{
+  if(!field.id||!fieldVisible(field))return;
+  const value=answers[field.id];
+  const required=field.required!==false;
+  let valid=!required||Boolean(Array.isArray(value)?value.length:value);
+  let message="Veuillez compléter ce champ avant de continuer.";
+  if(valid&&field.max&&Array.isArray(value)&&value.length>field.max){
+   valid=false;
+   message=`Vous pouvez choisir au maximum ${field.max} réponses.`;
+  }
+  if(valid&&field.type==="email"&&value){
+   valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+   message="Veuillez indiquer une adresse e-mail valide.";
+  }
+  if(valid&&field.type==="tel"&&value){
+   valid=value.replace(/\D/g,"").length>=9;
+   message="Veuillez indiquer un numéro de téléphone valide.";
+  }
+  if(!valid&&validStep){
+   validStep=false;
+   markInvalid(field.id,message);
+  }else{
+   document.querySelector(`[data-field="${field.id}"]`)?.classList.remove("invalid");
+  }
+ });
+ return validStep;
+}
+function next(){
+ if(!validateStep())return;
+ saveDraft(false);
+ current++;
+ showStep(current);
+}
+function previous(){
+ current=Math.max(0,current-1);
+ showStep(current);
+}
+function editStep(index){
+ current=index;
+ showStep(index);
+}
+function showStep(index){
+ document.querySelectorAll(".step").forEach(step=>step.classList.remove("active"));
+ document.querySelector(`[data-step="${index}"]`).classList.add("active");
+ const percent=Math.round(((index+1)/steps.length)*100);
+ document.getElementById("progressFill").style.width=percent+"%";
+ document.getElementById("progressLabel").textContent=`Étape ${index+1} sur ${steps.length}`;
+ document.getElementById("progressPercent").textContent=percent+" %";
+ if(steps[index].review)renderReview();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderReview(){
+ const list=document.getElementById("reviewList");
+ list.innerHTML=steps.slice(0,-1).map((step,index)=>{
+  const values=(step.fields||[]).filter(field=>field.id&&fieldVisible(field)&&answers[field.id]).map(field=>{
+   const value=Array.isArray(answers[field.id])?answers[field.id].join(", "):answers[field.id];
+   return `<div class="review-value"><b>${esc(field.label)} :</b> ${esc(value)}</div>`;
+  }).join("");
+  return `<div class="review-item"><div class="review-head"><strong>${esc(step.title)}</strong><button type="button" class="edit-link" onclick="editStep(${index})">Modifier</button></div>${values||'<div class="review-value">Aucune réponse renseignée.</div>'}</div>`;
+ }).join("");
+}
+function saveDraft(showMessage=true){
+ localStorage.setItem(FORM_KEY,JSON.stringify(answers));
+ if(!showMessage)return;
+ const note=document.getElementById("saveNote-"+current);
+ if(note){
+  note.textContent="Brouillon enregistré sur cet appareil.";
+  setTimeout(()=>note.textContent="",3000);
+ }
+}
+function getPendingSubmissions(){
+ try{return JSON.parse(localStorage.getItem(PENDING_SUBMISSIONS_KEY)||"[]")}catch(error){return[]}
+}
+function setPendingSubmissions(submissions){
+ if(submissions.length)localStorage.setItem(PENDING_SUBMISSIONS_KEY,JSON.stringify(submissions));
+ else localStorage.removeItem(PENDING_SUBMISSIONS_KEY);
+}
+function buildSubmission(){
+ const row={submitted_at:new Date().toISOString(),school:SCHOOL_NAME,committee:COMMITTEE_NAME};
+ steps.flatMap(step=>step.fields||[]).filter(field=>field.id).forEach(field=>{
+  const value=answers[field.id];
+  row[field.id]=Array.isArray(value)?value.join(", "):(value||"");
+ });
+ return row;
+}
+function googleSheetsReady(){
+ return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(APPS_SCRIPT_URL.trim());
+}
+function sendToGoogleSheets(submissions){
+ return fetch(APPS_SCRIPT_URL.trim(),{
+  method:"POST",
+  mode:"no-cors",
+  headers:{"Content-Type":"text/plain;charset=utf-8"},
+  body:JSON.stringify({
+   form:"spring-of-life-copa-2026-2028",
+   school:SCHOOL_NAME,
+   committee:COMMITTEE_NAME,
+   headers,
+   submissions
+  })
+ });
+}
+function submitSurvey(){
+ if(!validateStep())return;
+ const button=document.querySelector(".step.active .btn.gold");
+ button.disabled=true;
+ button.textContent="Envoi en cours...";
+ const submission=buildSubmission();
+ const finish=()=>{
+  document.getElementById("surveyForm").hidden=true;
+  document.getElementById("success").hidden=false;
+  document.querySelector(".survey-top").style.display="none";
+  button.disabled=false;
+  button.textContent="Soumettre définitivement";
+  window.scrollTo({top:0,behavior:"smooth"});
+ };
+ if(!googleSheetsReady()){
+  saveDraft(false);
+  button.disabled=false;
+  button.textContent="Soumettre définitivement";
+  alert("Le lien Google Sheets n'est pas encore configuré. Collez l'URL du Web App Apps Script dans APPS_SCRIPT_URL avant de publier le formulaire.");
+  return;
+ }
+ const submissions=[...getPendingSubmissions(),submission];
+ sendToGoogleSheets(submissions)
+  .then(()=>{
+   setPendingSubmissions([]);
+   localStorage.removeItem(FORM_KEY);
+   finish();
+  })
+  .catch(()=>{
+   setPendingSubmissions(submissions);
+   localStorage.removeItem(FORM_KEY);
+   alert("La réponse est gardée sur cet appareil, mais l'envoi vers Google Sheets n'a pas abouti. Elle sera renvoyée avec la prochaine soumission depuis ce navigateur.");
+   finish();
+  });
+}
+</script>
+</body>
+</html>
